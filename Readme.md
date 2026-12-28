@@ -29,6 +29,8 @@ Instead of relying on fixed clock intervals, DigiWellness tracks active computer
 
 ![DigiWellness Dashboard1](docs/screenshots/DigiWellnessDashboard.png)
 ![DigiWellness Dashboard2](docs/screenshots/DigiWellnessDashboard2.png)
+
+### 2. Desktop Notification (Fallback Method)
 ![DigiWellness DesktopNotification](docs/screenshots/DigiWellness_DesktopNotification.png)
 
 ## 🚀 Installation
@@ -168,10 +170,6 @@ To contribute or modify the extension:
 4. Load the project folder using **Load unpacked**.
 5. Make changes to the source files.
 6. Reload the extension to test your changes.
-
-## 📄 License
-
-Add your chosen open-source license here. If you intend to publish the project for public reuse, consider adding an MIT License file.
 
 ---
 
