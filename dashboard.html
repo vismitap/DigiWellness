@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DigiWellness Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <div>
+          <h1>DigiWellness Dashboard 🌿</h1>
+          <p>Your work-rest balance at a glance.</p>
+        </div>
+        <button id="refreshButton">Refresh</button>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <span>Completed today</span>
+          <strong id="completedToday">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Skipped today</span>
+          <strong id="skippedToday">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Completion rate</span>
+          <strong id="completionRate">0%</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Active work before breaks</span>
+          <strong id="activeWork">0 min</strong>
+        </article>
+      </section>
+
+      <section class="panel settings-panel">
+        <h2>⚙️ Wellness Settings</h2>
+        <p class="settings-description">
+          Customize how and when DigiWellness reminds you.
+        </p>
+
+        <div class="setting-row">
+          <div>
+            <label for="reminderInterval">Reminder interval</label>
+            <small>Active computer usage before the next reminder.</small>
+          </div>
+
+          <div class="setting-control">
+            <input
+              type="number"
+              id="reminderInterval"
+              min="5"
+              max="120"
+              step="5"
+              value="30"
+            />
+            <span>minutes</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Wellness activities</h3>
+
+          <label class="toggle-row">
+            <span>👀 Eye exercises</span>
+            <input type="checkbox" id="enableEye" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>💧 Hydration reminders</span>
+            <input type="checkbox" id="enableWater" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>🧘 Movement reminders</span>
+            <input type="checkbox" id="enableMove" checked />
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <label for="enableNotifications"> Desktop notifications </label>
+            <small>
+              Use desktop notifications when an overlay cannot be displayed.
+            </small>
+          </div>
+
+          <input type="checkbox" id="enableNotifications" checked />
+        </div>
+
+        <div class="settings-actions">
+          <button id="saveSettingsButton">Save settings</button>
+          <span id="settingsStatus" role="status"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Today's activities</h2>
+        <div id="activityBreakdown"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Last 7 days</h2>
+        <div id="weeklyChart"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent activity</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Result</th>
+                <th>Duration</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+          </table>
+        </div>
+        <p id="emptyMessage" hidden>No activity recorded yet.</p>
+      </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
