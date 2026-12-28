@@ -55,7 +55,7 @@ function getReminderIntervalMs(userSettings = {}) {
   return validMinutes * 60 * 1000;
 }
 
-const ALARM_NAME = "eyercise-active-time-check";
+const ALARM_NAME = "digiwellness-active-time-check";
 
 // --------------------------------------------------
 // INITIALIZE SCHEDULER
@@ -84,7 +84,7 @@ async function initializeScheduler() {
     periodInMinutes: CHECK_INTERVAL_MINUTES,
   });
 
-  console.log("Eyercise scheduler initialized:", currentState);
+  console.log("DigiWellness scheduler initialized:", currentState);
 }
 
 // --------------------------------------------------
@@ -487,7 +487,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
 // --------------------------------------------------
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type !== "EYERCISE_BREAK_RECORDED") {
+  if (message.type !== "DIGIWELLNESS_BREAK_RECORDED") {
     return;
   }
 
@@ -554,7 +554,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return true;
 });
 
-console.log("Eyercise service worker script loaded.");
+console.log("DigiWellness service worker script loaded.");
 
 // async function testDesktopNotification() {
 //     try {

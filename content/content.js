@@ -1,7 +1,7 @@
 (() => {
   // Prevent duplicate initialization of the content script.
-  if (window.__eyerciseContentLoaded) return;
-  window.__eyerciseContentLoaded = true;
+  if (window.__digiWellnessContentLoaded) return;
+  window.__digiWellnessContentLoaded = true;
 
   // Eye exercise suggestions.
   const eyeExercises = [
@@ -41,21 +41,21 @@
     const details = activityDetails[activity];
 
     if (!details) {
-      console.warn("Unknown Eyercise activity:", activity);
+      console.warn("Unknown DigiWellness activity:", activity);
       return;
     }
 
     // Prevent duplicate overlays.
-    const existing = document.getElementById("eyercise-overlay-host");
+    const existing = document.getElementById("digiWellness-overlay-host");
 
     if (existing) {
-      console.warn("Eyercise overlay already exists.");
+      console.warn("DigiWellness overlay already exists.");
       return;
     }
 
     // Create overlay host.
     const host = document.createElement("div");
-    host.id = "eyercise-overlay-host";
+    host.id = "digiWellness-overlay-host";
 
     Object.assign(host.style, {
       position: "fixed",
@@ -358,14 +358,14 @@
 
         chrome.runtime
           .sendMessage({
-            type: "EYERCISE_BREAK_RECORDED",
+            type: "DIGIWELLNESS_BREAK_RECORDED",
             activity,
             outcome,
             durationSeconds: details.duration,
           })
           .then((response) => {
             if (!response?.success) {
-              console.warn("Eyercise could not confirm break recording.");
+              console.warn("DigiWellness could not confirm break recording.");
             }
           })
           .catch((error) => {
@@ -406,7 +406,7 @@
     }
 
     if (message.type === "CLOSE_REMINDER") {
-      const host = document.getElementById("eyercise-overlay-host");
+      const host = document.getElementById("digiWellness-overlay-host");
 
       if (host) {
         host.remove();
@@ -416,5 +416,5 @@
     }
   });
 
-  console.log("Eyercise content script initialized.");
+  console.log("DigiWellness content script initialized.");
 })();
